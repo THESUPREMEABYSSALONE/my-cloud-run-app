@@ -59,13 +59,3 @@ Clone the repository and install all required core automation and web packages:
 git clone [https://github.com/THESUPREMEABYSSALONE/my-cloud-run-app.git](https://github.com/THESUPREMEABYSSALONE/my-cloud-run-app.git)
 cd my-cloud-run-app
 npm install
-2. Local Testing
-To spin up your local Express development server to confirm code functionality prior to cloud shipping:
-
-Bash
-npm run start
-☁️ Production Deployment
-To trigger the automated serverless pipeline, run the deployment binary directly from the root project folder:
-
-Bash
-your-cli deploy
