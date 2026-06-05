@@ -14,28 +14,30 @@ This project is split into two major software components designed to bridge the 
 
 1. **The Automation Tooling (`your-cli`):** A custom Node.js binary built using asynchronous stream handling. It wraps background subprocess interfaces, abstracts cloud authentication protocols, manages standard inputs securely, and coordinates local project structures.
 2. **The Serverless Backend System:** A modular Express web application engineered to scale instantly on Google Cloud's hyper-scale architecture, configured to map environment variables dynamically and clear health check conditions securely.
-┌────────────────────────────────────────┐
-              │          Local Terminal (IDE)          │
-              │   User types: `your-cli deploy`        │
-              └───────────────────┬────────────────────┘
-                                  │
-                     [Pipes stdin / Decoupled Streams]
-                                  ▼
-              ┌────────────────────────────────────────┐
-              │    Asynchronous MCP Client Layer       │
-              │   Interprets prompts & builds data    │
-              └───────────────────┬────────────────────┘
-                                  │
-                    [Secure JSON-RPC Transmission]
-                                  ▼
-┌──────────────────────────────────────────────────────────────────┐
-│                       GOOGLE CLOUD PLATFORM                      │
-│                                                                  │
-│  ┌───────────────────────┐             ┌──────────────────────┐  │
-│  │ Google Cloud Build    │ ──────────► │ Google Cloud Run     │  │
-│  │ (Automated Container) │             │ (Live App Engine)    │  │
-│  └───────────────────────┘             └──────────────────────┘  │
-└──────────────────────────────────────────────────────────────────┘
+```text
+                  ┌────────────────────────────────────────┐
+                  │          Local Terminal (IDE)          │
+                  │   User types: `your-cli deploy`        │
+                  └───────────────────┬────────────────────┘
+                                      │
+                         [Pipes stdin / Decoupled Streams]
+                                      ▼
+                  ┌────────────────────────────────────────┐
+                  │    Asynchronous MCP Client Layer       │
+                  │   Interprets prompts & builds data    │
+                  └───────────────────┬────────────────────┘
+                                      │
+                        [Secure JSON-RPC Transmission]
+                                      ▼
+    ┌──────────────────────────────────────────────────────────────────┐
+    │                       GOOGLE CLOUD PLATFORM                      │
+    │                                                                  │
+    │  ┌───────────────────────┐             ┌──────────────────────┐  │
+    │  │ Google Cloud Build    │ ──────────► │ Google Cloud Run     │  │
+    │  │ (Automated Container) │             │ (Live App Engine)    │  │
+    │  └───────────────────────┘             └──────────────────────┘  │
+    └──────────────────────────────────────────────────────────────────┘
+```
 ---
 
 ## ✨ Features & Technical Achievements
@@ -55,6 +57,7 @@ This project is split into two major software components designed to bridge the 
 
 ### 1. Installation
 Clone the repository and install all required core automation and web packages:
+```bash
 ```bash
 git clone [https://github.com/THESUPREMEABYSSALONE/my-cloud-run-app.git](https://github.com/THESUPREMEABYSSALONE/my-cloud-run-app.git)
 cd my-cloud-run-app
